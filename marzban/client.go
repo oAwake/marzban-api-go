@@ -86,15 +86,20 @@ func NewClient(cfg *Config) (*Client, error) {
 		timeout = time.Duration(cfg.TimeOut) * time.Second
 	}
 
-	client := &http.Client{
-		Transport: transport,
-		Timeout:   timeout,
+	client := &Client{
+		cfg: *cfg,
+		client: &http.Client{
+			Transport: transport,
+			Timeout:   timeout,
+		},
 	}
+	token, err := client.GetToken()
+	if err != nil {
+		return nil, err
+	}
+	client.token = token
 
-	return &Client{
-		cfg:    *cfg,
-		client: client,
-	}, nil
+	return client, nil
 }
 
 func (c *Client) requestBytes(endpoint, method string, data any) ([]byte, error) {
