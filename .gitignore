@@ -1,0 +1,7 @@
+/.env
+/go.sum
+vendor/
+vendor/*
+.idea
+.idea/*
+.idea/
