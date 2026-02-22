@@ -3,12 +3,13 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/google/uuid"
-	"github.com/joho/godotenv"
-	"github.com/oAwake/marzban-api-go/marzban"
 	"log"
 	"os"
 	"time"
+
+	"github.com/google/uuid"
+	"github.com/joho/godotenv"
+	"github.com/oAwake/marzban-api-go/marzban"
 )
 
 func main() {
@@ -22,7 +23,7 @@ func main() {
 		Username:       os.Getenv("MARZBAN_USERNAME"),
 		Password:       os.Getenv("MARZBAN_PASSWORD"),
 		Proxy:          os.Getenv("MARZBAN_PROXY"),
-		LogInputOutPut: true,
+		LogInputOutPut: false,
 	})
 
 	if err != nil {

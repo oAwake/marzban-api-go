@@ -69,7 +69,13 @@ func NewClient(cfg *Config) (*Client, error) {
 	}
 
 	// Configure HTTP transport
-	transport := &http.Transport{}
+	transport := &http.Transport{
+		MaxIdleConns:          100,
+		MaxIdleConnsPerHost:   20,
+		IdleConnTimeout:       90 * time.Second,
+		TLSHandshakeTimeout:   10 * time.Second,
+		ExpectContinueTimeout: 1 * time.Second,
+	}
 
 	// Apply proxy if provided
 	if cfg.Proxy != "" {
