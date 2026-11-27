@@ -3,10 +3,11 @@ package marzban
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/google/uuid"
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 type UserStatus string
@@ -255,6 +256,29 @@ func (u *User) SetVMESSProxy(id uuid.UUID) {
 	u.Proxies[UserProxyVMESS] = map[string]any{
 		"id": id.String(),
 	}
+}
+
+func (u *User) GetProxyUUID(proxyType UserProxyType) (uuid.UUID, bool) {
+	if u == nil || u.Proxies == nil {
+		return uuid.Nil, false
+	}
+
+	proxyData, ok := u.Proxies[proxyType]
+	if !ok || proxyData == nil {
+		return uuid.Nil, false
+	}
+
+	rawID, ok := proxyData["id"].(string)
+	if !ok || rawID == "" {
+		return uuid.Nil, false
+	}
+
+	parsed, err := uuid.Parse(rawID)
+	if err != nil {
+		return uuid.Nil, false
+	}
+
+	return parsed, true
 }
 
 func (c *Client) GetExpiredUsers(filter ExpireUsersFilter) ([]*User, error) {
